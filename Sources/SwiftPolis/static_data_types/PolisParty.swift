@@ -1,9 +1,20 @@
-//
+//===----------------------------------------------------------------------===//
 //  PolisParty.swift
-//  swift-polis
+//===----------------------------------------------------------------------===//
 //
-//  Created by Georg Tuparev on 20.08.24.
+// This source file is part of the ASTRO-POLIS open source project
 //
+// Copyright (c) 2021-2026 Tuparev Technologies and the ASTRO-POLIS project
+// authors.
+// Licensed under MIT License Modern Variant
+//
+// See LICENSE for license information
+// See CONTRIBUTORS.md for the list of ASTRO-POLIS project authors
+//
+// SPDX-License-Identifier: MIT-Modern-Variant
+//
+//===----------------------------------------------------------------------===//
+
 
 import Foundation
 
@@ -19,11 +30,13 @@ public protocol PolisParty: Codable {
 //MARK: - PolisCommunicationChannel -
 public struct PolisCommunicationChannel: Codable, Equatable, Sendable {
 
-    /// Twitter user id, e.g. @AstroPolis. "@" is expected to be part of the id.
-    public var twitterIDs: [String]?
+    /// Twitter (X) user id, e.g. @AstroPolis. "@" is expected to be part of the id.
+    public var xIDs: [String]?           // ... or Twitter
 
+    // The expected format is something like "@username@account.identifiier"
     public var mastodonIDs: [String]?
 
+    // The expected format is something like "alice.example.com"
     public var blueskyIDs: [String]?
 
     /// Instagram user id, e.g. @AstroPolis. "@" is expected to be part of the id.
@@ -38,13 +51,15 @@ public struct PolisCommunicationChannel: Codable, Equatable, Sendable {
 
     /// Instagram user id, e.g. @AstroPolis. "@" is expected to be part of the id.
 
-    public init(twitterIDs: [String]?           = nil,
+    //TODO: (Future) validate social media formats
+
+    public init(xIDs: [String]?                 = nil,
                 mastodonIDs: [String]?          = nil,
                 blueskyIDs: [String]?           = nil,
                 instagramIDs: [String]?         = nil,
                 whatsappPhoneNumbers: [String]? = nil,
                 facebookIDs: [String]?          = nil) {
-        self.twitterIDs           = twitterIDs
+        self.xIDs                 = xIDs
         self.mastodonIDs          = mastodonIDs
         self.blueskyIDs           = blueskyIDs
         self.instagramIDs         = instagramIDs
@@ -83,7 +98,7 @@ public struct PolisOwner: Codable, Equatable, Sendable {
     /// An optional set of UUIDs pointing to stored `PolisPerson`s.
     public var personalOwnerIDs: Set<UUID>?
 
-    /// An optional set of UUIDs pointing to stored `PolisOrganisation`s.
+    /// An optional set of UUIDs pointing to stored `PolisOrganisation`s. At least one owner is expected!
     public var organisationalOwnerIDs: Set<UUID>?
 
     public init(ownershipType: PolisOwnershipType  = .other,
@@ -92,6 +107,7 @@ public struct PolisOwner: Codable, Equatable, Sendable {
         self.ownershipType          = ownershipType
         self.personalOwnerIDs       = personalOwnerIDs
         self.organisationalOwnerIDs = organisationalOwnerIDs
+        //TODO: (Future) Guarantee that at least one owner is available!
     }
 }
 
@@ -242,6 +258,8 @@ public struct PolisPerson: PolisParty, Equatable, Sendable {
         self.communication = communication
         self.addressIDs    = addressIDs
         self.note          = note
+
+        //TODO: (Future) Validate the email address
     }
 }
 
@@ -271,6 +289,8 @@ public struct PolisOrganisation: PolisParty, Equatable, Sendable {
         self.note             = note
         self.url              = url
         self.abbreviation     = abbreviation
+
+        //TODO: (Future) Validate the email address
     }
 }
 
@@ -279,7 +299,7 @@ public struct PolisOrganisation: PolisParty, Equatable, Sendable {
 //MARK: - PolisCommunicationChannel
 extension PolisCommunicationChannel {
     public enum CodingKeys: String, CodingKey {
-        case twitterIDs           = "twitter_ids"
+        case xIDs                 = "x_ids"
         case mastodonIDs          = "mastodon_ids"
         case blueskyIDs           = "bluesky_ids"
         case instagramIDs         = "instagram_ids"
