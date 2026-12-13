@@ -56,11 +56,11 @@ EXIT STATUS
 @MainActor var modeOfOperation = ModeOfOperation.status
 @MainActor var logLevel        = LogLevel.debug
 
-@MainActor var rootPath: String?
-@MainActor var remoteHost: String?
+@MainActor var rootPath: String?       // The folder that contains the `polis` folder.
+@MainActor var remoteHost: String?     // The remote host, e.g. https://polis.org
 @MainActor var logger: Logging.Logger!
-@MainActor var logFile: String?
-let testingPath                = "/Users/Shared/Work/polis_tests"
+@MainActor var logFile: String?        // The full path of the log file
+let testingPath                = "/Users/Shared/Work/polis_tests"  // Test root path
 
 final class PolisTerminationHandler: CommandLineParserDelegate {
     func processWillTerminate() -> Bool {
@@ -104,7 +104,7 @@ struct PolisTool {
         logger.info("Polis tool configuration complete")
 
 
-        //TODO: N. Decide what to do
+        // 6. Decide what to do
         switch modeOfOperation {
             case .status: try await requestLocalProviderStatus()
             case .create: try await createNewLocalObjectStore()
@@ -332,6 +332,9 @@ fileprivate let _clap                       = CommandLineParser(arguments: Comma
     return true
 }
 
+/// Checks if the root folder exists and if not, tries to create it. On success, returns `true`.
+///
+/// `rootPath` is the folder containing the `polis` folder.
 @MainActor private func makeSureRootPathExists() -> Bool {
     if !(_fm.fileExists(atPath: rootPath!, isDirectory: &_isDir) && (_isDir.boolValue)) {
         do    { try _fm.createDirectory(atPath: rootPath!, withIntermediateDirectories: true) }
